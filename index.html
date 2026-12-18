@@ -47,7 +47,7 @@
 const USERS=[{username:'admin',password:'Lafa2026!',name:'Administrador'},{username:'bodega',password:'SMP2026!',name:'Bodega SMP'},{username:'mercado',password:'Feria2026!',name:'Emprendimiento Mercado'}];
 const $=id=>document.getElementById(id), money=n=>'S/ '+Number(n||0).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2}), today=()=>new Date().toISOString().slice(0,10);
 let user=null, cash=[], products=[];
-function load(){try{cash=JSON.parse(localStorage.getItem(key('cash'))||'[]');products=JSON.parse(localStorage.getItem(key('products'))||'[]')}catch{cash=[];products=[]}}
+function load(){try{let old='lafa_'+(user?.username||'guest')+'_';let cv=localStorage.getItem(key('cash'));let pv=localStorage.getItem(key('products'));if(cv===null&&localStorage.getItem(old+'cash')!==null){cv=localStorage.getItem(old+'cash');localStorage.setItem(key('cash'),cv)}if(pv===null&&localStorage.getItem(old+'products')!==null){pv=localStorage.getItem(old+'products');localStorage.setItem(key('products'),pv)}cash=JSON.parse(cv||'[]');products=JSON.parse(pv||'[]')}catch{cash=[];products=[]}}
 function key(s){return 'mikaja_'+(user?.username||'guest')+'_'+s}
 function save(){localStorage.setItem(key('cash'),JSON.stringify(cash));localStorage.setItem(key('products'),JSON.stringify(products))}
 function notify(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
