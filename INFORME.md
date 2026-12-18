@@ -2,8 +2,6 @@
 
 **Fecha:** 18 de diciembre de 2026  
 **Repositorio:** NegaNebulus53/LAFA-s-projects-  
-**Archivo principal:** index.html  
-**Estado:** Prototipo frontend implementado y guardado en la rama principal.
 
 ## 1. Objetivo
 Construir una herramienta web sencilla para que microempresarios de San Martín de Porres puedan llevar control básico de caja e inventario y consultar una estimación del resultado mensual.
