@@ -44,7 +44,8 @@ Esta entrega es un prototipo frontend. Las credenciales están escritas en el c�
 Antes de producción se requiere backend, base de datos, autenticación segura con contraseñas hasheadas, autorización por negocio/usuario, validación del lado servidor, copias de seguridad y HTTPS. Las proyecciones no garantizan ventas ni ganancias.
 
 ## Archivos
-- `mikaja.html`: aplicación completa (HTML, CSS y JavaScript).
+- `index.html`: página principal de GitHub Pages.
+- `mikaja.html`: copia directa de la aplicación completa (HTML, CSS y JavaScript).
 - `INFORME.md`: informe de alcance y próximos pasos.
 
 ---
