@@ -57,4 +57,9 @@ GitHub Pages aloja gratis la parte visual estática. Supabase ofrece un nivel gr
 
 ## Estado de esta entrega
 
-Este repositorio contiene el esquema y el procedimiento de alta de bodegas. **La web actual todavía conserva el inicio de sesión y almacenamiento locales de demostración**; no debes usarla aún para datos reales ni entregar accesos a bodegas. Falta conectar el formulario de inicio de sesión con Supabase Auth y sustituir las lecturas/escrituras locales por las funciones de base de datos. Después de ejecutar el SQL, esa conexión puede completarse y probarse con dos cuentas separadas.
+- La interfaz web ya usa Supabase Auth para iniciar y cerrar sesión.
+- Los datos de productos y movimientos se leen y guardan mediante las funciones seguras del esquema.
+- `index.html` y `mikaja.html` están sincronizados.
+- El esquema está en `supabase/schema.sql`.
+
+**Pendiente antes de usarla:** ejecutar el SQL, crear al menos una cuenta en Authentication, vincularla a una bodega siguiendo el paso 2 y probar con dos cuentas que los datos estén separados. Hasta completar esas verificaciones, no cargues información real de clientes ni dinero.
