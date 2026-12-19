@@ -26,15 +26,17 @@ Las fuentes sectoriales se usan como contexto del mercado peruano, no como venta
 - [Datos Abiertos – Censo Nacional de Mercados de Abastos (CENAMA)](https://www.datosabiertos.gob.pe/dataset/censo-nacional-de-mercado-de-abastos-cenama-2016-ministerio-de-la-producci%C3%B3n-produce)
 - [INEI – Sistema de Microdatos](https://proyectos.inei.gob.pe/microdatos/)
 
-## Uso
-Abre `index.html` en un navegador moderno. Los datos se guardan localmente mediante `localStorage`, separados por usuario de demostración.
+## Datos ficticios y cuentas de prueba
+La primera vez que ingreses con cada cuenta en un navegador sin datos guardados, MiKaja crea automáticamente una bodega ficticia con cinco productos y 28 días de ventas simuladas. Cada cuenta recibe un conjunto distinto y separado para probar el pronóstico. Estos registros son inventados y no representan estadísticas reales del mercado.
 
-### Credenciales de demostración
-| Usuario | Contraseña |
-|---|---|
-| admin | Lafa2026! |
-| bodega | SMP2026! |
-| mercado | Feria2026! |
+| Bodega de ejemplo | Usuario | Contraseña |
+|---|---|---|
+| Bodega Los Pinos | admin | Lafa2026! |
+| Bodega San Martín | bodega | SMP2026! |
+| Puesto Mercado Central | mercado | Feria2026! |
+
+## Uso
+Abre `mikaja.html` en un navegador moderno. Los datos se guardan localmente mediante `localStorage`, separados por cuenta en ese navegador.
 
 ## Importante: alcance de esta versión
 Esta entrega es un prototipo frontend. Las credenciales están escritas en el código del navegador y **no constituyen autenticación segura**. Los datos no se sincronizan entre dispositivos ni usuarios, y pueden perderse al limpiar los datos del navegador. No utilizar con información financiera real o sensible.
@@ -42,7 +44,7 @@ Esta entrega es un prototipo frontend. Las credenciales están escritas en el c�
 Antes de producción se requiere backend, base de datos, autenticación segura con contraseñas hasheadas, autorización por negocio/usuario, validación del lado servidor, copias de seguridad y HTTPS. Las proyecciones no garantizan ventas ni ganancias.
 
 ## Archivos
-- `index.html`: aplicación completa (HTML, CSS y JavaScript).
+- `mikaja.html`: aplicación completa (HTML, CSS y JavaScript).
 - `INFORME.md`: informe de alcance y próximos pasos.
 
 ---
