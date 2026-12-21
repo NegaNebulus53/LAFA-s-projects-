@@ -210,6 +210,108 @@ td{color:#41444B}
   .card { padding: 12px; }
 }
 
+
+/* Ajuste fino de dimensiones para móviles */
+@media screen and (max-width: 640px) {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+  body { font-size: 14px; line-height: 1.45; }
+  #login, #app, .main, .content, .section { width: 100%; max-width: 100%; min-width: 0; }
+  .app { display: block !important; }
+  .topbar {
+    width: 100%; min-height: 54px; height: 54px;
+    padding: 7px 10px; gap: 6px;
+  }
+  .topbar h2 { font-size: 15px; line-height: 1.2; flex: 1; }
+  .user-chip { gap: 5px; }
+  .user-chip .avatar { width: 28px; height: 28px; font-size: 12px; }
+  .user-chip .small-btn { min-height: 34px; padding: 5px 8px; font-size: 12px; }
+  .content { padding: 12px 10px calc(82px + env(safe-area-inset-bottom)); }
+  .demo-notice { margin-bottom: 12px; padding: 10px; font-size: 12px; }
+  .welcome { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 13px; }
+  .welcome h1, .home-welcome h1 { font-size: 21px; line-height: 1.2; }
+  .welcome p { font-size: 13px; }
+  .period { width: 100%; min-height: 38px; padding: 7px 9px; font-size: 13px; }
+  .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .quick-action { min-height: 108px; padding: 10px; border-radius: 12px; gap: 3px; }
+  .quick-icon { width: 30px; height: 30px; border-radius: 9px; font-size: 17px; }
+  .quick-action strong { margin-top: 3px; font-size: 13px; line-height: 1.2; }
+  .quick-action small { font-size: 11px; line-height: 1.25; }
+  .home-section-title { margin-bottom: 9px; }
+  .home-section-title h2 { font-size: 16px; }
+  .home-section-title span { font-size: 11px; }
+  .stats, .home-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .card { padding: 12px; border-radius: 12px; }
+  .stat-label { font-size: 10px; line-height: 1.25; }
+  .stat-value { margin: 5px 0 2px; font-size: clamp(16px, 4.8vw, 20px); letter-spacing: -.4px; }
+  .stat-note { font-size: 10px; line-height: 1.25; }
+  .stat-icon { width: 26px; height: 26px; border-radius: 8px; }
+  .grid2, .home-lower { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .card-head { margin-bottom: 10px; gap: 6px; }
+  .card-head h3 { font-size: 14px; }
+  .card-head span { font-size: 11px; }
+  .projection { gap: 10px; }
+  .projection-main { padding: 11px; }
+  .projection-main strong { font-size: 21px; }
+  .projection-row { font-size: 12px; }
+  .form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .field { margin: 10px 0; gap: 5px; }
+  .field label { font-size: 12px; }
+  .field input, .field select, input, select {
+    width: 100%; min-width: 0; min-height: 40px;
+    padding: 9px 10px; font-size: 16px; border-radius: 9px;
+  }
+  textarea { width: 100%; max-width: 100%; font-size: 16px; }
+  .btn { min-height: 40px; padding: 9px 12px; font-size: 13px; }
+  .btn.full { min-height: 44px; }
+  .form-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+  .form-actions > * { flex: 1 1 120px; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-wrap table { width: max-content; min-width: 100%; }
+  .table-wrap th, .table-wrap td { padding: 9px 8px; font-size: 11px; white-space: nowrap; }
+  .table-wrap th { font-size: 9px; }
+  .small-btn { min-height: 32px; padding: 6px 8px; font-size: 11px; }
+  .chart { height: 145px; gap: 4px; }
+  .bar-pair { height: 112px; }
+  .bar-label { font-size: 8px; }
+  .legend { gap: 9px; font-size: 10px; }
+  .sidebar {
+    position: fixed; inset: auto 0 0 0; width: 100%;
+    height: calc(60px + env(safe-area-inset-bottom));
+    padding: 3px 2px calc(3px + env(safe-area-inset-bottom));
+    display: block; z-index: 50; border-radius: 0;
+  }
+  .sidebar > div:nth-child(2) { display: block; width: 100%; height: 100%; }
+  .nav {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px; width: 100%; height: 100%; overflow: visible;
+  }
+  .nav button {
+    min-width: 0; width: 100%; height: 48px; min-height: 48px;
+    padding: 4px 0; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; gap: 1px;
+    font-size: 17px; line-height: 1;
+  }
+  .nav button span { display: none !important; }
+  .nav button.active { box-shadow: inset 0 -3px var(--red); }
+  .toast { left: 8px; right: 8px; bottom: calc(68px + env(safe-area-inset-bottom)); padding: 10px; font-size: 12px; }
+  .login-wrap { display: block; min-height: 100dvh; }
+  .login-side { min-height: 100dvh; padding: 14px; }
+  .login-card { width: 100%; max-width: 390px; padding: 22px 18px; border-radius: 15px; }
+  .login-card h2 { font-size: 23px; }
+  .login-card .brand { margin-bottom: 18px !important; }
+  .demo { padding: 10px; font-size: 12px; }
+}
+@media screen and (max-width: 360px) {
+  .content { padding-left: 8px; padding-right: 8px; }
+  .quick-actions { gap: 6px; }
+  .quick-action { min-height: 100px; padding: 8px; }
+  .quick-action strong { font-size: 12px; }
+  .card { padding: 10px; }
+  .stat-value { font-size: 16px; }
+  .nav button { font-size: 15px; }
+}
+
 </style>
 </head>
 <body>
