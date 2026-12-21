@@ -56,6 +56,22 @@ begin
       jsonb_build_object('id',1006,'type','income','date',to_char(current_date-3,'YYYY-MM-DD'),'desc','Venta: Azúcar rubia 1 kg','category','Ventas','amount',32.00,'productId',102,'productName','Azúcar rubia 1 kg','qty',8,'unitPrice',4),
       jsonb_build_object('id',1007,'type','income','date',to_char(current_date-4,'YYYY-MM-DD'),'desc','Venta: Aceite vegetal 1 L','category','Ventas','amount',51.00,'productId',103,'productName','Aceite vegetal 1 L','qty',6,'unitPrice',8.5),
       jsonb_build_object('id',1008,'type','expense','date',to_char(current_date-5,'YYYY-MM-DD'),'desc','Compra de bolsas','category','Otros','amount',18.00)
+    ) || (
+      select jsonb_agg(jsonb_build_object(
+        'id',11000 + d*10 + v.product_id,'type','income','date',to_char(current_date-d,'YYYY-MM-DD'),
+        'desc','Venta: '||v.product_name,'category','Ventas',
+        'amount',(1 + ((d + v.product_id) % 3))*v.unit_price,
+        'productId',v.product_id,'productName',v.product_name,
+        'qty',1 + ((d + v.product_id) % 3),'unitPrice',v.unit_price
+      ))
+      from generate_series(1,14) d
+      cross join (values
+        (101,'Arroz extra 1 kg',4.2::numeric),
+        (102,'Azúcar rubia 1 kg',4.0::numeric),
+        (103,'Aceite vegetal 1 L',8.5::numeric),
+        (104,'Leche evaporada',4.5::numeric),
+        (105,'Fideos 500 g',3.0::numeric)
+      ) as v(product_id,product_name,unit_price)
     ),
     now()
   )
@@ -68,9 +84,9 @@ begin
     '[
       {"id":201,"name":"Arroz corriente 1 kg","category":"Abarrotes","qty":55,"min":15,"cost":2.8,"price":3.8},
       {"id":202,"name":"Azúcar blanca 1 kg","category":"Abarrotes","qty":19,"min":10,"cost":3.3,"price":4.2},
-      {"id":203,"name":"Gaseosa _alt 1.5 L","category":"Bebidas","qty":7,"min":8,"cost":5.2,"price":6.5},
+      {"id":203,"name":"Gaseosa 1.5 L","category":"Bebidas","qty":7,"min":8,"cost":5.2,"price":6.5},
       {"id":204,"name":"Atún en lata","category":"Enlatados","qty":24,"min":8,"cost":4.1,"price":5.5},
-      {"id":205,"name":"Detergente  bolsa","category":"Limpieza","qty":13,"min":6,"cost":4.8,"price":6}
+      {"id":205,"name":"Detergente en bolsa","category":"Limpieza","qty":13,"min":6,"cost":4.8,"price":6}
     ]'::jsonb,
     jsonb_build_array(
       jsonb_build_object('id',2001,'type','income','date',to_char(current_date,'YYYY-MM-DD'),'desc','Ventas de la mañana','category','Ventas','amount',243.00),
@@ -81,6 +97,22 @@ begin
       jsonb_build_object('id',2006,'type','income','date',to_char(current_date-3,'YYYY-MM-DD'),'desc','Venta: Atún en lata','category','Ventas','amount',55.00,'productId',204,'productName','Atún en lata','qty',10,'unitPrice',5.5),
       jsonb_build_object('id',2007,'type','expense','date',to_char(current_date-4,'YYYY-MM-DD'),'desc','Pago de agua','category','Servicios','amount',28.00),
       jsonb_build_object('id',2008,'type','income','date',to_char(current_date-5,'YYYY-MM-DD'),'desc','Venta variada','category','Ventas','amount',134.00)
+    ) || (
+      select jsonb_agg(jsonb_build_object(
+        'id',21000 + d*10 + v.product_id,'type','income','date',to_char(current_date-d,'YYYY-MM-DD'),
+        'desc','Venta: '||v.product_name,'category','Ventas',
+        'amount',(1 + ((d + v.product_id) % 3))*v.unit_price,
+        'productId',v.product_id,'productName',v.product_name,
+        'qty',1 + ((d + v.product_id) % 3),'unitPrice',v.unit_price
+      ))
+      from generate_series(1,14) d
+      cross join (values
+        (201,'Arroz corriente 1 kg',3.8::numeric),
+        (202,'Azúcar blanca 1 kg',4.2::numeric),
+        (203,'Gaseosa 1.5 L',6.5::numeric),
+        (204,'Atún en lata',5.5::numeric),
+        (205,'Detergente en bolsa',6.0::numeric)
+      ) as v(product_id,product_name,unit_price)
     ),
     now()
   )
